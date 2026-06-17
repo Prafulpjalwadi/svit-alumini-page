@@ -9,26 +9,41 @@
   <style>
     /* Inject purple variables once so they match about.html */
     :root {
-      --purple:      #6330b0;
-      --purple-dk:   #3a1e66;
-      --purple-lt:   #9b6ed4;
-      --purple-pale: #f5f0ff;
-      --gold:        #e8c55a;
-      --gold-dk:     #c9a227;
-      --navy:        #4c4d4c;
-      --white:       #ffffff;
-      --off-white:   #f9f8fc;
-      --gray-200:    #e5e7eb;
-      --gray-600:    #4b5563;
-      --radius-xl:   16px;
-      --radius-lg:   12px;
-      --radius-sm:   6px;
-      --shadow:      0 4px 20px rgba(99,48,176,0.12);
-      --shadow-lg:   0 12px 40px rgba(99,48,176,0.18);
-      --transition:  all 0.25s ease;
-      --font-display: 'Playfair Display', Georgia, serif;
-      --font-body:    'DM Sans', sans-serif;
-    }
+  --primary: #f97316;
+  --primary-dark: #ea580c;
+  --primary-light: #fb923c;
+  --cream: #fff7ed;
+  --cream-dark: #ffedd5;
+  --cream-light: #fffbf5;
+  --grey: #404040;
+  --grey-light: #525252;
+
+  --purple: #f97316;
+  --purple-dk: #ea580c;
+  --purple-lt: #fb923c;
+  --purple-pale: #fff7ed;
+
+  --gold: #f97316;
+  --gold-dk: #ea580c;
+
+  --navy: #404040;
+  --white: #ffffff;
+  --off-white: #fffbf5;
+  --gray-200: #fed7aa;
+  --gray-600: #525252;
+
+  --radius-xl: 16px;
+  --radius-lg: 12px;
+  --radius-sm: 6px;
+
+  --shadow: 0 8px 24px rgba(249,115,22,.12);
+  --shadow-lg: 0 16px 40px rgba(249,115,22,.18);
+
+  --transition: all .25s ease;
+
+  --font-display: 'Playfair Display', Georgia, serif;
+  --font-body: 'DM Sans', sans-serif;
+}
 
     body { font-family: var(--font-body); background: var(--white); color: var(--navy); overflow-x: hidden; }
     a { text-decoration: none; color: inherit; }
@@ -36,7 +51,7 @@
 
     /* ── Topbar (same as about) ── */
     .topbar {
-      background:#121518 ;
+      background:#404040 ;
       color: rgba(255,255,255,0.75);
       font-size: 0.78rem;
       padding: 7px 20px;
@@ -55,9 +70,9 @@
       position: sticky;
       top: 0;
       z-index: 100;
-      background: grey;
-      border-bottom: 1px solid var(--gray-200);
-      box-shadow: 0 2px 12px rgba(99,48,176,0.07);
+      background: #f97316;
+  border-bottom: none;
+  box-shadow: 0 8px 24px rgba(249,115,22,.18);
     }
     .nav-inner {
       max-width: 1100px;
@@ -72,7 +87,8 @@
     .logo-badge {
       width: 38px; height: 38px;
       border-radius: 10px;
-      background: linear-gradient(135deg, var(--purple-dk), var(--purple));
+      background: linear-gradient(135deg,#f97316,#ea580c);
+      color:#fff;      
       display: flex; align-items: center; justify-content: center;
       font-family: var(--font-display);
       font-weight: 700; font-size: 0.85rem;
@@ -82,8 +98,8 @@
     }
     .logo-badge.small { width: 32px; height: 32px; font-size: 0.72rem; }
     .logo-text { display: flex; flex-direction: column; line-height: 1.2; }
-    .logo-main { font-weight: 600; font-size: 0.95rem; color: var(--purple-dk); }
-    .logo-sub  { font-size: 0.7rem; color: var(--gray-600); }
+    .logo-main { font-weight: 600; font-size: 0.95rem; color: white; }
+    .logo-sub  { font-size: 0.7rem; color: rgba(255,255,255,.9); }
 
     .nav-links { list-style: none; display: flex; gap: 4px; flex: 1; }
     .nav-links a {
@@ -95,14 +111,16 @@
       border-radius: var(--radius-sm);
       transition: var(--transition);
     }
-    .nav-links a:hover, .nav-links a.active { color: var(--purple); background: var(--purple-pale); }
-    .nav-links a.active { font-weight: 600; }
-
+    .nav-links a:hover,
+.nav-links a.active {
+  color: white;
+  background: rgba(255,255,255,.15);
+}
     .nav-actions { display: flex; gap: 10px; align-items: center; margin-left: auto; }
     .btn-outline {
       padding: 8px 20px;
-      border: 1.5px solid var(--purple);
-      color: var(--purple);
+       border: 1.5px solid rgba(255,255,255,.6);
+  color: white;
       border-radius: var(--radius-sm);
       font-size: 0.88rem; font-weight: 500;
       transition: var(--transition);
@@ -110,7 +128,7 @@
     .btn-outline:hover { background: var(grey); }
     .btn-primary {
       padding: 8px 20px;
-      background: linear-gradient(135deg, grey);
+      background: #404040;
       color: var(--white);
       border-radius: var(--radius-sm);
       font-size: 0.88rem; font-weight: 500;
@@ -122,8 +140,13 @@
     /* ── Page hero — same dynamic gradient as about ── */
     .auth-page {
       min-height: 100vh;
-      background: linear-gradient(rgb(50, 65, 71));
-      position: relative;
+ background: linear-gradient(
+      135deg,
+      #fffbf5 0%,
+      #fff7ed 50%,
+      #ffedd5 100%
+  );
+        position: relative;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -196,9 +219,9 @@
     }
 
     .form-group input:focus {
-      border-color: var(--purple-lt);
-      box-shadow: 0 0 0 3px rgba(155, 110, 212, 0.2),
-                  0 0 12px rgba(155, 110, 212, 0.3);
+      border-color: #f97316;
+      box-shadow: 0 0 0 3px rgba(249,115,22,.15),
+                  0 0 12px rgba(249,115,22,.25);
       transform: translateY(-1px);
     }
 
@@ -215,8 +238,8 @@
 
     /* Demo box design */
     .auth-card .demo-box {
-      background: var(--purple-pale);
-      border: 1px solid rgba(69, 116, 134, 0.25);
+      background: #fff7ed;
+      border: 1px solid #fed7aa;
       border-radius: var(--radius-sm);
       padding: 14px;
       font-size: 0.82rem;
@@ -299,7 +322,7 @@
       <a href="#" style="font-size:.82rem;color:rgba(255,255,255,0.6);">Forgot password?</a>
     </div>
 
-    <button class="btn-form" id="loginBtn" onclick="doLogin()" style="width:100%;padding:12px;background:linear-gradient(135deg,var(--purple),var(--purple-dk));border-radius:var(--radius-sm);color:var(--white);font-size:0.95rem;font-weight:600;margin-bottom:16px;transform:translateY(0);transition:var(--transition);">Sign In</button>
+    <button class="btn-form" id="loginBtn" onclick="doLogin()" style="width:100%;padding:12px;background:linear-gradient(135deg,#f97316,#ea580c);border-radius:var(--radius-sm);color:var(--white);font-size:0.95rem;font-weight:600;margin-bottom:16px;transform:translateY(0);transition:var(--transition);">Sign In</button>
 
     <div class="demo-box">
       <strong style="color:var(--navy);">Demo credentials:</strong><br/>
