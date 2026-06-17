@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Events – SVIT Alumni Portal</title>
+  <link rel="stylesheet" href="../css/main.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --purple:     #6330b0;
+      --purple-dk:  #3a1e66;
+      --purple-lt:  #9b6ed4;
+      --purple-pale:#f5f0ff;
+      --gold:       #e8c55a;
+      --gold-dk:    #c9a227;
+      --navy:       #4c4d4c;
+      --white:      #ffffff;
+      --off-white:  #f9f8fc;
+      --gray-200:   #e5e7eb;
+      --gray-600:   #4b5563;
+      --green:      #16a34a;
+      --radius-xl:  16px;
+      --radius-lg:  12px;
+      --radius-sm:  6px;
+      --shadow:     0 4px 20px rgba(99,48,176,0.12);
+      --shadow-lg:  0 12px 40px rgba(99,48,176,0.18);
+      --transition: all 0.25s ease;
+      --font-display:'Playfair Display', Georgia, serif;
+      --font-body:   'DM Sans', sans-serif;
+    }
+
+    body { font-family: var(--font-body); background: var(--white); color: var(--navy); overflow-x: hidden; }
+    a { text-decoration: none; color: inherit; }
+    em { font-style: italic; }
+
+    /* ── Topbar ── */
+    .topbar {
+      background: #4d4c4d;
+      color: rgba(255,255,255,0.75);
+      font-size: 0.78rem;
+      padding: 7px 20px;
+    }
+    .topbar-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    /* ── Navbar ── */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--white);
+      border-bottom: 1px solid var(--gray-200);
+      box-shadow: 0 2px 12px rgba(99,48,176,0.07);
+    }
+    .nav-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 24px;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      gap: 32px;
+    }
+    .nav-logo { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+    .logo-badge {
+      width: 38px; height: 38px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #e05d17e1);
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--font-display);
+      font-weight: 700; font-size: 0.85rem;
+      color: var(--gold);
+      letter-spacing: 0.5px;
+      flex-shrink: 0;
+    }
+    .logo-badge.small { width: 32px; height: 32px; font-size: 0.72rem; }
+    .logo-text { display: flex; flex-direction: column; line-height: 1.2; }
+    .logo-main { font-weight: 600; font-size: 0.95rem; color: var(--purple-dk); }
+    .logo-sub  { font-size: 0.7rem; color: var(--gray-600); }
+
+    .nav-links { list-style: none; display: flex; gap: 4px; flex: 1; }
+    .nav-links a {
+      display: block;
+      padding: 6px 14px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: var(--gray-600);
+      border-radius: var(--radius-sm);
+      transition: var(--transition);
+    }
+    .nav-links a:hover, .nav-links a.active { color: var(--purple); background: var(--purple-pale); }
+    .nav-links a.active { font-weight: 600; }
+
+    .nav-actions { display: flex; gap: 10px; align-items: center; margin-left: auto; }
+    .btn-outline {
+      padding: 8px 20px;
+      border: 1.5px solid var(--purple);
+      color: var(--purple);
+      border-radius: var(--radius-sm);
+      font-size: 0.88rem; font-weight: 500;
+      transition: var(--transition);
+      display: inline-block;
+    }
+    .btn-outline:hover { background: grey; }
+    .btn-primary {
+      padding: 8px 20px;
+      background: linear-gradient(135deg, #e05d17e1);
+      color: var(--white);
+      border-radius: var(--radius-sm);
+      font-size: 0.88rem; font-weight: 500;
+      transition: var(--transition);
+      border: none; display: inline-block;
+    }
+    .btn-primary:hover { opacity: 0.9; transform: translateY(-1px); }
+
+    /* ── Page Hero — unique: wave ripple + text drop ── */
+    .page-hero {
+      background: linear-gradient(135deg, #e05d17e1);
+      color: #fff;
+      padding: 80px 20px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    /* Concentric ring ripples — unique to events */
+    .page-hero .ring {
+      position: absolute;
+      border-radius: 50%;
+      border: 1px solid rgba(232,197,90,0.12);
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%) scale(0);
+      animation: rippleOut 5s ease-out infinite;
+      pointer-events: none;
+    }
+    .page-hero .ring:nth-child(1) { width: 200px; height: 200px; animation-delay: 0s; }
+    .page-hero .ring:nth-child(2) { width: 400px; height: 400px; animation-delay: 1s; }
+    .page-hero .ring:nth-child(3) { width: 620px; height: 620px; animation-delay: 2s; }
+    .page-hero .ring:nth-child(4) { width: 840px; height: 840px; animation-delay: 3s; }
+    @keyframes rippleOut {
+      0%   { transform: translate(-50%, -50%) scale(0); opacity: 1; }
+      100% { transform: translate(-50%, -50%) scale(1); opacity: 0; }
+    }
+
+    .page-hero-content { position: relative; z-index: 2; }
+    .page-hero h1 {
+      font-family: var(--font-display);
+      font-size: 2.4rem;
+      color: #fff;
+      margin: 0 0 12px;
+      animation: dropIn 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+    }
+    .page-hero h1 em { color: var(--gold); font-style: italic; }
+    .page-hero p {
+      margin: 0;
+      opacity: 0.85;
+      animation: dropIn 0.7s 0.15s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+    }
+    @keyframes dropIn {
+      from { opacity: 0; transform: translateY(-24px) scale(0.96); }
+      to   { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* ── Inner page ── */
+    .inner-page {
+      padding: 56px 20px 80px;
+    }
+
+    /* ── Filter bar ── */
+    .events-filter-bar {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-bottom: 40px;
+    }
+    .filter-btn {
+      padding: 8px 22px;
+      border-radius: 40px;
+      border: transparent;
+      background: var(--white);
+      color: var(--gray-600);
+      font-size: 0.85rem;
+      font-weight: 500;
+      transition: var(--transition);
+      cursor: pointer;
+    }
+    .filter-btn:hover {
+      border-color: black;
+      color: white;
+      background: grey;
+    }
+    .filter-btn.active {
+      background: linear-gradient(135deg, skyblue);
+      color: var(--white);
+      border-color: transparent;
+      box-shadow: 0 4px 14px rgba(99,48,176,0.25);
+    }
+
+    /* ── Events list ── */
+    .events-list {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+      max-width: 860px;
+      margin: 0 auto;
+    }
+
+    /* ── Event card ── */
+    .event-item {
+      background: var(--off-white);
+      border-radius: var(--radius-xl);
+      border: 1px solid var(--gray-200);
+      display: flex;
+      overflow: hidden;
+      transition: var(--transition);
+      position: relative;
+    }
+    /* Accent line that grows on hover — unique to events */
+    .event-item::after {
+      content: '';
+      position: absolute;
+      left: 0; top: 0; bottom: 0;
+      width: 3px;
+      background: linear-gradient(to bottom, var(--gold));
+      transform: scaleY(0);
+      transform-origin: top;
+      transition: transform 0.35s ease;
+    }
+    .event-item:hover {
+      transform: translateX(6px);
+      box-shadow: var(--shadow-lg);
+      border-color: grey;
+    }
+    .event-item:hover::after { transform: scaleY(1); }
+
+    .event-date {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-width: 68px;
+      padding: 14px 10px;
+      background: linear-gradient(135deg, skyblue);
+      color: var(--white);
+      flex-shrink: 0;
+    }
+    .e-day {
+      font-family: var(--font-display);
+      font-size: 1.6rem;
+      font-weight: 700;
+      line-height: 1;
+    }
+    .e-month {
+      font-size: 0.68rem;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-top: 3px;
+      color: rgba(255,255,255,0.75);
+    }
+
+    .event-item-info {
+      padding: 20px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      flex: 1;
+    }
+
+    .event-type {
+      display: inline-block;
+      font-size: 0.73rem;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      padding: 4px 12px;
+      border-radius: 20px;
+      background: rgba(75, 74, 74, 0.411);
+      color: white;
+      align-self: flex-start;
+    }
+    .event-item h3 {
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin: 2px 0 4px;
+      line-height: 1.3;
+    }
+    .event-item p {
+      font-size: 0.88rem;
+      color: var(--gray-600);
+      line-height: 1.6;
+      margin: 0 0 8px;
+    }
+    .event-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 16px;
+      font-size: 0.82rem;
+      color: var(--gray-600);
+      margin-bottom: 10px;
+    }
+    .event-meta span { display: flex; align-items: center; gap: 4px; }
+
+    .event-register-btn {
+      align-self: flex-start;
+      padding: 9px 22px;
+      border-radius: var(--radius-sm);
+      border: none;
+      background: linear-gradient(135deg, grey);
+      color: var(--white);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+    .event-register-btn:hover {
+      opacity: 0.9;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(99,48,176,0.3);
+    }
+    .event-register-btn.registered {
+      background: linear-gradient(135deg, #16a34a, #15803d);
+      cursor: default;
+    }
+    .event-register-btn.registered:hover {
+      transform: none;
+      box-shadow: none;
+      opacity: 1;
+    }
+
+    /* ── Scroll-reveal: stagger slide-up (unique timing/style vs about) ── */
+    .card-reveal {
+      opacity: 0;
+      transform: translateY(20px) scale(0.98);
+      transition: opacity 0.5s ease, transform 0.5s ease;
+    }
+    .card-reveal.visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    /* filter bar reveal */
+    .fade-down {
+      opacity: 0;
+      transform: translateY(-16px);
+      transition: opacity 0.5s ease, transform 0.5s ease;
+    }
+    .fade-down.visible { opacity: 1; transform: translateY(0); }
+
+    /* ── Empty state ── */
+    .no-events {
+      text-align: center;
+      padding: 60px 20px;
+      color: var(--gray-600);
+    }
+    .no-events span { font-size: 3rem; display: block; margin-bottom: 12px; }
+    .no-events p { font-size: 0.95rem; }
+
+    /* ── Toast ── */
+    #toast {
+      position: fixed;
+      bottom: 28px;
+      left: 50%;
+      transform: translateX(-50%) translateY(80px);
+      background: var(--purple-dk);
+      color: var(--white);
+      padding: 12px 28px;
+      border-radius: 40px;
+      font-size: 0.9rem;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+      border: 1px solid rgba(232,197,90,0.25);
+      transition: transform 0.3s ease, opacity 0.3s ease;
+      opacity: 0;
+      z-index: 999;
+    }
+    #toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+
+    /* ── Footer ── */
+    .footer { background: black; padding: 60px 20px 0; }
+    .footer-inner {
+      max-width: 1000px;
+      margin: 0 auto;
+      display: flex;
+      gap: 48px;
+      flex-wrap: wrap;
+      padding-bottom: 40px;
+    }
+    .footer-brand { flex: 1; min-width: 200px; }
+    .footer-logo { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
+    .footer-logo-main { font-weight: 600; font-size: 0.9rem; color: var(--white); display: block; }
+    .footer-logo-sub  { font-size: 0.68rem; color: rgba(255,255,255,0.5); display: block; }
+    .footer-brand p   { font-size: 0.85rem; color: rgba(255,255,255,0.6); line-height: 1.6; }
+    .footer-links { display: flex; gap: 48px; flex-wrap: wrap; }
+    .footer-col h5 { color: var(--gold); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 14px; }
+    .footer-col ul { list-style: none; }
+    .footer-col ul li { margin-bottom: 8px; }
+    .footer-col ul li a { font-size: 0.85rem; color: rgba(255,255,255,0.65); transition: var(--transition); }
+    .footer-col ul li a:hover { color: var(--gold); }
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,0.1);
+      text-align: center;
+      padding: 18px 20px;
+      font-size: 0.78rem;
+      color: rgba(255,255,255,0.4);
+    }
+
+    @media(max-width: 768px) {
+      .nav-links { display: none; }
+      .event-item { flex-direction: column; }
+      .event-date { flex-direction: row; gap: 8px; padding: 12px 16px; min-width: unset; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar" id="navbar">
+  <div class="nav-inner">
+    <a href="../index.html" class="nav-logo">
+      <div class="logo-badge">SVIT</div>
+      <div class="logo-text">
+        <span class="logo-main">Alumni Portal</span>
+        <span class="logo-sub">Sai Vidya Institute of Technology</span>
+      </div>
+    </a>
+    <ul class="nav-links">
+      <li><a href="../index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="events.html" class="active">Events</a></li>
+      <li><a href="directory.html">Directory</a></li>
+      <li><a href="gallery.html">Gallery</a></li>
+    </ul>
+    <div class="nav-actions">
+      <a href="login.html" class="btn-outline">Login</a>
+      <a href="register.html" class="btn-primary">Register</a>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="page-hero">
+  <div class="ring"></div>
+  <div class="ring"></div>
+  <div class="ring"></div>
+  <div class="ring"></div>
+  <div class="page-hero-content">
+    <h1>Alumni <em>Events</em></h1>
+    <p>Reunions, lectures, mentorship programs — stay connected with your SVIT family.</p>
+  </div>
+</div>
+
+<div class="inner-page">
+  <div style="max-width:860px;margin:0 auto">
+
+    <!-- FILTER BAR -->
+    <div class="events-filter-bar fade-down">
+      <button class="filter-btn active" onclick="filterEvents('all', this)">All Events</button>
+      <button class="filter-btn" onclick="filterEvents('reunion', this)">Reunions</button>
+      <button class="filter-btn" onclick="filterEvents('lecture', this)">Guest Lectures</button>
+      <button class="filter-btn" onclick="filterEvents('mentorship', this)">Mentorship</button>
+      <button class="filter-btn" onclick="filterEvents('webinar', this)">Webinars</button>
+    </div>
+
+    <div class="events-list" id="eventsList"></div>
+
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <div class="footer-logo">
+        <div class="logo-badge small" style="background:linear-gradient(135deg,#e8c55a,#c9a227);color:#3a1e66;">SVIT</div>
+        <div>
+          <span class="footer-logo-main">Alumni Portal</span>
+          <span class="footer-logo-sub">Sai Vidya Institute of Technology</span>
+        </div>
+      </div>
+      <p>Empowering Engineers of Tomorrow. Celebrating Alumni who made it happen.</p>
+    </div>
+    <div class="footer-links">
+      <div class="footer-col">
+        <h5>Portal</h5>
+        <ul>
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="events.html">Events</a></li>
+          <li><a href="directory.html">Directory</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Account</h5>
+        <ul>
+          <li><a href="login.html">Login</a></li>
+          <li><a href="register.html">Register</a></li>
+          <li><a href="dashboard.html">Dashboard</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>SVIT</h5>
+        <ul>
+          <li><a href="https://saividya.ac.in" target="_blank">Main Website</a></li>
+          <li><a href="https://saividya.ac.in/placement" target="_blank">Placements</a></li>
+          <li><a href="https://saividya.ac.in/contact-us" target="_blank">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 Sai Vidya Institute of Technology – Alumni Portal. All Rights Reserved.</p>
+  </div>
+</footer>
+
+<div id="toast"></div>
+
+<script src="../js/main.js"></script>
+<script>
+  const EVENTS = [
+    { id:'e1', type:'reunion',    title:'Annual Alumni Meet 2026',          day:'15', month:'JUN', desc:'The grandest SVIT reunion of the year! All batches are invited to reconnect, celebrate and reminisce. Includes cultural performances, awards, and a gala dinner.', location:'📍 SVIT Campus, Bengaluru',          time:'🕐 10:00 AM – 8:00 PM',   seats:'500 seats' },
+    { id:'e2', type:'lecture',    title:'Tech Horizons: AI & the Future',   day:'22', month:'JUN', desc:'A panel talk featuring SVIT alumni who are now leading AI research and products at top tech companies. Gain insights into future trends.',                         location:'📍 Swami Vivekananda Hall, SVIT', time:'🕐 2:00 PM – 5:00 PM',    seats:'200 seats' },
+    { id:'e3', type:'mentorship', title:'Career Connect 2026',              day:'05', month:'JUL', desc:'Alumni professionals meet with final-year students for one-on-one mentoring sessions. Sign up to guide the next generation.',                                      location:'📍 SVIT Campus',                 time:'🕐 9:00 AM – 1:00 PM',    seats:'100 slots' },
+    { id:'e4', type:'webinar',    title:'Study Abroad: Opportunities in Europe', day:'12', month:'JUL', desc:'Alumni who pursued higher education in Germany, UK, and France share experiences and tips for applications, scholarships, and work opportunities.',          location:'📍 Online (Zoom)',               time:'🕐 6:00 PM – 8:00 PM',    seats:'Unlimited' },
+    { id:'e5', type:'reunion',    title:'Batch of 2016 – 10 Year Reunion',  day:'19', month:'JUL', desc:'Celebrating a decade of the Batch of 2016! Special dinner for graduates across all departments. Come celebrate your decade of achievements!',                     location:'📍 The Leela Palace, Bengaluru', time:'🕐 7:00 PM – 11:00 PM',   seats:'120 seats' },
+    { id:'e6', type:'lecture',    title:'Entrepreneurship Masterclass',     day:'26', month:'JUL', desc:'SVIT alumni founders share their startup journeys — from idea to product-market fit. Q&A session included. Great for aspiring entrepreneurs.',                    location:'📍 SVIT Auditorium',            time:'🕐 11:00 AM – 2:00 PM',   seats:'300 seats' },
+  ];
+
+  let currentFilter = 'all';
+
+  function filterEvents(type, btn) {
+    currentFilter = type;
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    renderEvents();
+  }
+
+  function renderEvents() {
+    const list = document.getElementById('eventsList');
+    const session = (typeof DB !== 'undefined') ? DB.getSession() : null;
+    const filtered = currentFilter === 'all' ? EVENTS : EVENTS.filter(e => e.type === currentFilter);
+
+    if (filtered.length === 0) {
+      list.innerHTML = `<div class="no-events"><span>📭</span><p>No events in this category yet. Check back soon!</p></div>`;
+      return;
+    }
+
+    list.innerHTML = filtered.map((ev, i) => {
+      const registered = session ? DB.isRegistered(session.id, ev.id) : false;
+      const label = ev.type.charAt(0).toUpperCase() + ev.type.slice(1);
+      return `
+        <div class="event-item card-reveal" data-type="${ev.type}" style="transition-delay:${i * 0.07}s">
+          <div class="event-date">
+            <span class="e-day">${ev.day}</span>
+            <span class="e-month">${ev.month}</span>
+          </div>
+          <div class="event-item-info">
+            <span class="event-type">${label}</span>
+            <h3>${ev.title}</h3>
+            <p>${ev.desc}</p>
+            <div class="event-meta">
+              <span>${ev.location}</span>
+              <span>${ev.time}</span>
+              <span>👥 ${ev.seats}</span>
+            </div>
+            <button class="event-register-btn ${registered ? 'registered' : ''}"
+              onclick="registerEvent('${ev.id}', this)"
+              ${registered ? 'disabled' : ''}>
+              ${registered ? '✅ Registered' : 'Register Now'}
+            </button>
+          </div>
+        </div>`;
+    }).join('');
+
+    /* Re-observe new cards after filter */
+    document.querySelectorAll('.card-reveal:not(.visible)').forEach(el => cardObserver.observe(el));
+  }
+
+  function registerEvent(eventId, btn) {
+    if (typeof DB === 'undefined') { showToast('Login required to register 🔐'); return; }
+    const session = DB.getSession();
+    if (!session) {
+      if (confirm('Please log in to register for events. Go to Login page?')) window.location.href = 'login.html';
+      return;
+    }
+    DB.registerEvent(session.id, eventId);
+    btn.textContent = '✅ Registered';
+    btn.classList.add('registered');
+    btn.disabled = true;
+    showToast("You're registered! See you there 🎉");
+  }
+
+  /* ── Scroll-reveal observer ── */
+  const cardObserver = new IntersectionObserver((entries) => {
+    entries.forEach(el => {
+      if (el.isIntersecting) { el.target.classList.add('visible'); cardObserver.unobserve(el.target); }
+    });
+  }, { threshold: 0.08 });
+
+  const generalObserver = new IntersectionObserver((entries) => {
+    entries.forEach(el => { if (el.isIntersecting) { el.target.classList.add('visible'); generalObserver.unobserve(el.target); } });
+  }, { threshold: 0.15 });
+  document.querySelectorAll('.fade-down').forEach(el => generalObserver.observe(el));
+
+  /* ── Toast ── */
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(t._timer);
+    t._timer = setTimeout(() => t.classList.remove('show'), 2800);
+  }
+
+  renderEvents();
+</script>
+
+</body>
+</html>
