@@ -1,0 +1,268 @@
+html
+
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Register – SVIT Alumni Portal</title>
+  <link rel="stylesheet" href="../css/main.css" />
+  <style>
+    .auth-card { max-width: 580px; }
+  </style>
+</head>
+<body>
+
+<nav class="navbar" id="navbar">
+  <div class="nav-inner">
+    <a href="../index.html" class="nav-logo">
+      <div class="logo-badge">SVIT</div>
+      <div class="logo-text">
+        <span class="logo-main">Alumni Portal</span>
+        <span class="logo-sub">Sai Vidya Institute of Technology</span>
+      </div>
+    </a>
+    <div class="nav-actions">
+      <button class="dark-toggle" id="darkToggle" onclick="toggleDark()" aria-label="Toggle dark mode">🌙</button>
+      <a href="../index.html" class="btn-outline">Home</a>
+      <a href="login.html" class="btn-primary">Login</a>
+    </div>
+  </div>
+</nav>
+
+<div class="auth-page" style="align-items:flex-start;padding-top:60px;padding-bottom:60px;">
+  <div class="auth-mesh"></div>
+  <div class="auth-card">
+    <div class="auth-logo">
+      <div class="logo-badge">SVIT</div>
+      <div class="logo-text">
+        <span class="logo-main">Alumni Portal</span>
+        <span class="logo-sub">Sai Vidya Institute of Technology</span>
+      </div>
+    </div>
+
+    <h2>Create Account</h2>
+    <p class="auth-sub">Join the SVIT alumni network in just a few steps</p>
+
+    <div class="progress-bar">
+      <div class="progress-step active" id="ps1"></div>
+      <div class="progress-step" id="ps2"></div>
+      <div class="progress-step" id="ps3"></div>
+    </div>
+
+    <div class="alert alert-error" id="alertMsg"></div>
+
+    <!-- Step 1: Personal Info -->
+    <div class="step active" id="step1">
+      <div class="step-label">Step 1 of 3 – Personal Information</div>
+      <div class="form-row">
+        <div class="form-group">
+          <label for="fname">First Name *</label>
+          <input type="text" id="fname" placeholder="Arjun" />
+        </div>
+        <div class="form-group">
+          <label for="lname">Last Name *</label>
+          <input type="text" id="lname" placeholder="Sharma" />
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="email">Email Address *</label>
+        <input type="email" id="email" placeholder="arjun@example.com" />
+      </div>
+      <div class="form-group">
+        <label for="phone">Phone Number</label>
+        <input type="tel" id="phone" placeholder="+91-XXXXXXXXXX" />
+      </div>
+      <div class="form-group">
+        <label for="city">Current City</label>
+        <input type="text" id="city" placeholder="Bengaluru" />
+      </div>
+      <button class="btn-form" onclick="nextStep(1)">Continue →</button>
+    </div>
+
+    <!-- Step 2: Academic Info -->
+    <div class="step" id="step2">
+      <div class="step-label">Step 2 of 3 – Academic Details</div>
+      <div class="form-group">
+        <label for="batch">Graduation Batch *</label>
+        <select id="batch">
+          <option value="">Select Batch Year</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="dept">Department *</label>
+        <select id="dept">
+          <option value="">Select Department</option>
+          <option>Computer Science & Engineering</option>
+          <option>CSE (Artificial Intelligence & Machine Learning)</option>
+          <option>Information Science & Engineering</option>
+          <option>Electronics & Communication Engineering</option>
+          <option>CSE (Data Science)</option>
+          <option>Civil Engineering</option>
+          <option>Mechanical Engineering</option>
+          <option>Master of Business Administration</option>
+          <option>Mathematics</option>
+          <option>Physics</option>
+          <option>Chemistry</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="usn">USN / Register Number</label>
+        <input type="text" id="usn" placeholder="1SV15CS001" />
+      </div>
+      <div class="form-group">
+        <label for="company">Current Company / Organization</label>
+        <input type="text" id="company" placeholder="Google India" />
+      </div>
+      <div class="form-group">
+        <label for="role">Job Title / Role</label>
+        <input type="text" id="role" placeholder="Software Engineer" />
+      </div>
+      <div style="display:flex;gap:12px">
+        <button class="btn-form" style="background:var(--surface-alt);color:var(--text-primary);border:1.5px solid var(--border-strong);flex:1" onclick="prevStep(2)">← Back</button>
+        <button class="btn-form" style="flex:2" onclick="nextStep(2)">Continue →</button>
+      </div>
+    </div>
+
+    <!-- Step 3: Account Security -->
+    <div class="step" id="step3">
+      <div class="step-label">Step 3 of 3 – Account Security</div>
+      <div class="form-group">
+        <label for="password">Password *</label>
+        <div class="input-wrapper">
+          <input type="password" id="password" placeholder="Minimum 8 characters" />
+          <button class="toggle-pw" onclick="togglePw('password', this)" type="button">👁</button>
+        </div>
+        <div style="height:5px;background:var(--border);border-radius:3px;margin-top:10px;overflow:hidden;">
+          <div id="pwBar" style="height:100%;width:0;border-radius:3px;transition:0.3s ease;"></div>
+        </div>
+        <div id="pwLabel" style="font-size:.72rem;margin-top:5px;font-weight:600;"></div>
+      </div>
+      <div class="form-group">
+        <label for="confirmPw">Confirm Password *</label>
+        <div class="input-wrapper">
+          <input type="password" id="confirmPw" placeholder="Re-enter password" />
+          <button class="toggle-pw" onclick="togglePw('confirmPw', this)" type="button">👁</button>
+        </div>
+      </div>
+      <div class="form-group">
+        <label style="display:flex;align-items:flex-start;gap:10px;cursor:pointer;text-transform:none;letter-spacing:0;font-size:.88rem;font-weight:400;color:var(--text-secondary)">
+          <input type="checkbox" id="agree" style="width:auto;margin-top:2px;flex-shrink:0;" />
+          I agree to the <a href="#" style="color:var(--navy);font-weight:700">Terms & Conditions</a> and consent to my information being used for alumni purposes.
+        </label>
+      </div>
+      <div style="display:flex;gap:12px">
+        <button class="btn-form" style="background:var(--surface-alt);color:var(--text-primary);border:1.5px solid var(--border-strong);flex:1" onclick="prevStep(3)">← Back</button>
+        <button class="btn-form" style="flex:2" id="registerBtn" onclick="doRegister()">Create Account</button>
+      </div>
+    </div>
+
+    <p class="auth-alt">Already have an account? <a href="login.html">Sign in</a></p>
+  </div>
+</div>
+
+<script src="../js/main.js"></script>
+<script>
+  if (DB.getSession()) window.location.href = 'dashboard.html';
+
+  // Populate batch years
+  const batchSel = document.getElementById('batch');
+  for (let y = 2026; y >= 1998; y--) {
+    const opt = document.createElement('option');
+    opt.value = y; opt.textContent = y;
+    batchSel.appendChild(opt);
+  }
+
+  let currentStep = 1;
+
+  function setStep(n) {
+    document.querySelectorAll('.step').forEach((s, i) => s.classList.toggle('active', i + 1 === n));
+    for (let i = 1; i <= 3; i++) {
+      const ps = document.getElementById('ps' + i);
+      if (i < n)      ps.className = 'progress-step done';
+      else if (i===n) ps.className = 'progress-step active';
+      else            ps.className = 'progress-step';
+    }
+    currentStep = n;
+    clearAlert();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function clearAlert() { document.getElementById('alertMsg').classList.remove('show'); }
+  function showAlert(msg) { const a = document.getElementById('alertMsg'); a.textContent = msg; a.classList.add('show'); }
+
+  function nextStep(from) {
+    clearAlert();
+    if (from === 1) {
+      const fname = document.getElementById('fname').value.trim();
+      const lname = document.getElementById('lname').value.trim();
+      const email = document.getElementById('email').value.trim();
+      if (!fname || !lname) { showAlert('Please enter your full name.'); return; }
+      if (!email || !email.includes('@')) { showAlert('Please enter a valid email address.'); return; }
+    }
+    if (from === 2) {
+      if (!document.getElementById('batch').value) { showAlert('Please select your graduation batch.'); return; }
+      if (!document.getElementById('dept').value)  { showAlert('Please select your department.'); return; }
+    }
+    setStep(from + 1);
+  }
+  function prevStep(from) { setStep(from - 1); }
+
+  // Password strength
+  document.getElementById('password').addEventListener('input', () => {
+    const val = document.getElementById('password').value;
+    let s = 0;
+    if (val.length >= 8) s++;
+    if (/[A-Z]/.test(val)) s++;
+    if (/[0-9]/.test(val)) s++;
+    if (/[^A-Za-z0-9]/.test(val)) s++;
+    const colors = ['', '#e53e3e', '#ed8936', '#48bb78', '#38a169'];
+    const labels = ['', 'Weak', 'Fair', 'Good', 'Strong ✓'];
+    document.getElementById('pwBar').style.cssText = `height:100%;width:${s*25}%;border-radius:3px;transition:0.3s ease;background:${colors[s]}`;
+    const lbl = document.getElementById('pwLabel');
+    lbl.textContent = s > 0 ? labels[s] : '';
+    lbl.style.color = colors[s];
+  });
+
+  function doRegister() {
+    const pw = document.getElementById('password').value;
+    const cpw = document.getElementById('confirmPw').value;
+    const agree = document.getElementById('agree').checked;
+    const btn = document.getElementById('registerBtn');
+    if (pw.length < 8) { showAlert('Password must be at least 8 characters.'); return; }
+    if (pw !== cpw) { showAlert('Passwords do not match.'); return; }
+    if (!agree) { showAlert('Please agree to the Terms & Conditions.'); return; }
+    btn.disabled = true; btn.textContent = 'Creating account…';
+    const data = {
+      name: document.getElementById('fname').value.trim() + ' ' + document.getElementById('lname').value.trim(),
+      email: document.getElementById('email').value.trim(),
+      phone: document.getElementById('phone').value.trim(),
+      city: document.getElementById('city').value.trim(),
+      batch: document.getElementById('batch').value,
+      dept: document.getElementById('dept').value,
+      usn: document.getElementById('usn').value.trim(),
+      company: document.getElementById('company').value.trim(),
+      role: document.getElementById('role').value.trim(),
+      password: pw
+    };
+    setTimeout(() => {
+      const result = DB.registerUser(data);
+      if (result.ok) {
+        DB.setSession(result.user);
+        showToast('Welcome to SVIT Alumni Network 🎓');
+        setTimeout(() => window.location.href = 'dashboard.html', 800);
+      } else {
+        showAlert(result.msg);
+        btn.disabled = false; btn.textContent = 'Create Account';
+      }
+    }, 700);
+  }
+
+  function togglePw(id, btn) {
+    const input = document.getElementById(id);
+    input.type = input.type === 'password' ? 'text' : 'password';
+    btn.textContent = input.type === 'password' ? '👁' : '🙈';
+  }
+</script>
+</body>
+</html>

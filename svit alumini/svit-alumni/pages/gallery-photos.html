@@ -1,0 +1,787 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gallery Photos – SVIT Alumni Portal</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --orange: #d97706;
+      --orange-dk: #d97706;
+      --orange-lt: #d97706;
+      --cream: #f9f6f0;
+      --cream-dk: #efe6d5;
+      --cream-light: #fffbf7;
+      --white: #ffffff;
+      --gray-200: #e5e7eb;
+      --gray-600: #4b5563;
+      --navy: #1e293b;
+      --radius-xl: 16px;
+      --radius-lg: 12px;
+      --transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      --shadow: 0 8px 24px rgba(255,165,0,0.12);
+      --shadow-lg: 0 16px 48px rgba(255,165,0,0.18);
+      --font-display: 'Playfair Display', serif;
+      --font-body: 'DM Sans', sans-serif;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      background: linear-gradient(135deg, var(--cream-light), var(--cream-dk));
+      color: var(--navy);
+      font-family: var(--font-body);
+      overflow-x: hidden;
+    }
+
+    .particles {
+      position: fixed;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .particle {
+      position: absolute;
+      width: 3px;
+      height: 3px;
+      background: var(--orange);
+      border-radius: 50%;
+      opacity: 0.3;
+      animation: float 15s infinite ease-in-out;
+    }
+    @keyframes float {
+      0%, 100% { transform: translateY(0) translateX(0); opacity: 0.3; }
+      50% { transform: translateY(-100vh) translateX(30px); opacity: 0.6; }
+    }
+
+    .navbar {
+      background: linear-gradient(135deg, var(--orange-dk), var(--orange));
+      padding: 16px 20px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: var(--shadow-lg);
+      animation: slideDown 0.6s ease forwards;
+    }
+    @keyframes slideDown {
+      from { opacity: 0; transform: translateY(-20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .nav-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--white);
+    }
+    .logo-badge {
+      width: 44px; height: 44px;
+      border-radius: 12px;
+      background: var(--white);
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: var(--orange);
+    }
+    .logo-text { display: flex; flex-direction: column; line-height: 1.2; }
+    .logo-main { font-weight: 600; font-size: 1.05rem; }
+    .logo-sub { font-size: 0.75rem; color: rgba(255,255,255,0.9); }
+    .nav-links {
+      display: flex; gap: 28px; list-style: none;
+    }
+    .nav-links a {
+      color: rgba(255,255,255,0.9);
+      text-decoration: none;
+      font-size: 1rem;
+      font-weight: 500;
+      transition: var(--transition);
+      position: relative;
+    }
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: var(--cream-light);
+      transition: width 0.3s ease;
+    }
+    .nav-links a:hover::after, .nav-links a.active::after {
+      width: 100%;
+    }
+    .nav-links a:hover, .nav-links a.active {
+      color: var(--cream-light);
+    }
+    .nav-actions {
+      display: flex; gap: 12px;
+    }
+    .btn-outline {
+      padding: 10px 22px;
+      border: 2px solid rgba(255,255,255,0.7);
+      border-radius: 8px;
+      color: var(--white);
+      text-decoration: none;
+      font-size: 0.95rem;
+      font-weight: 600;
+      transition: var(--transition);
+    }
+    .btn-outline:hover {
+      background: rgba(255,255,255,0.2);
+      color: var(--cream-light);
+    }
+    .btn-primary {
+      padding: 10px 22px;
+      background: var(--white);
+      color: var(--orange-dk);
+      border-radius: 8px;
+      text-decoration: none;
+      font-size: 0.95rem;
+      font-weight: 700;
+      transition: var(--transition);
+    }
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(255,255,255,0.4);
+    }
+
+    .page-hero {
+      background: linear-gradient(135deg, var(--orange-dk), var(--orange));
+      color: #fff;
+      padding: 60px 20px;
+      text-align: center;
+      margin: 0;
+      position: relative;
+      overflow: hidden;
+      animation: fadeDown 0.8s ease forwards;
+    }
+    @keyframes fadeDown {
+      from { opacity: 0; transform: translateY(-30px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .back-btn {
+      position: absolute;
+      left: 20px;
+      top: 50%;
+      transform: translateY(-50%);
+      padding: 10px 20px;
+      background: rgba(255,255,255,0.2);
+      color: var(--white);
+      border: 2px solid rgba(255,255,255,0.4);
+      border-radius: 8px;
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: var(--transition);
+    }
+    .back-btn:hover {
+      background: rgba(255,255,255,0.35);
+      color: var(--cream-light);
+      transform: translateY(-50%) translateX(-4px);
+    }
+    .page-hero h1 {
+      margin: 0 0 8px;
+      font-family: var(--font-display);
+      font-size: 2.5rem;
+      color: #fff;
+    }
+    .page-hero h1 em { color: var(--cream-light); font-style: italic; }
+    .page-hero p { margin: 0; opacity: 0.95; font-size: 1.1rem; }
+    .photo-count-badge {
+      display: inline-block;
+      margin-top: 12px;
+      padding: 8px 20px;
+      background: rgba(255,255,255,0.2);
+      border: 2px solid var(--cream-light);
+      border-radius: 25px;
+      color: var(--cream-light);
+      font-size: 0.9rem;
+      font-weight: 700;
+      animation: bounceIn 0.8s ease forwards;
+      opacity: 0;
+    }
+    @keyframes bounceIn {
+      0% { opacity: 0; transform: scale(0.3); }
+      50% { transform: scale(1.05); }
+      70% { transform: scale(0.9); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+
+    .inner-page {
+      padding: 48px 20px;
+      max-width: 1200px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+    }
+
+    .photo-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 24px;
+      animation: fadeInUp 0.8s ease forwards;
+      opacity: 0;
+    }
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .photo-card {
+      position: relative;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      aspect-ratio: 1;
+      box-shadow: var(--shadow);
+      transition: var(--transition);
+      cursor: pointer;
+      background: var(--white);
+      animation: cardPop 0.6s ease forwards;
+      opacity: 0;
+    }
+    .photo-card:nth-child(1) { animation-delay: 0.1s; }
+    .photo-card:nth-child(2) { animation-delay: 0.2s; }
+    .photo-card:nth-child(3) { animation-delay: 0.3s; }
+    .photo-card:nth-child(4) { animation-delay: 0.4s; }
+    .photo-card:nth-child(5) { animation-delay: 0.5s; }
+    .photo-card:nth-child(6) { animation-delay: 0.6s; }
+    .photo-card:nth-child(7) { animation-delay: 0.7s; }
+    .photo-card:nth-child(8) { animation-delay: 0.8s; }
+    @keyframes cardPop {
+      from { opacity: 0; transform: scale(0.9); }
+      to   { opacity: 1; transform: scale(1); }
+    }
+    .photo-card:hover {
+      transform: translateY(-8px) scale(1.03);
+      box-shadow: var(--shadow-lg);
+      border: 2px solid var(--orange);
+    }
+    .photo-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: var(--transition);
+    }
+    .photo-card:hover img {
+      transform: scale(1.1);
+    }
+    .photo-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(30,41,59,0.9), transparent);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 20px;
+      opacity: 0;
+      transition: var(--transition);
+    }
+    .photo-card:hover .photo-overlay {
+      opacity: 1;
+    }
+    .photo-caption {
+      color: var(--white);
+      font-size: 1rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+    .photo-meta {
+      color: rgba(255,255,255,0.9);
+      font-size: 0.8rem;
+      display: flex;
+      gap: 12px;
+    }
+    .photo-actions {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      display: flex;
+      gap: 8px;
+      opacity: 0;
+      transition: var(--transition);
+    }
+    .photo-card:hover .photo-actions {
+      opacity: 1;
+    }
+    .photo-btn {
+      width: 40px; height: 40px;
+      border-radius: 50%;
+      border: none;
+      background: var(--white);
+      color: var(--navy);
+      font-size: 1.1rem;
+      cursor: pointer;
+      transition: var(--transition);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .photo-btn:hover {
+      background: var(--orange);
+      color: var(--white);
+      transform: scale(1.15);
+    }
+
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.95);
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+    .lightbox.show {
+      display: flex;
+      opacity: 1;
+    }
+    .lightbox-content {
+      max-width: 90%;
+      max-height: 90vh;
+      position: relative;
+      animation: zoomIn 0.3s ease forwards;
+    }
+    @keyframes zoomIn {
+      from { opacity: 0; transform: scale(0.8); }
+      to   { opacity: 1; transform: scale(1); }
+    }
+    .lightbox-content img {
+      max-width: 100%;
+      max-height: 85vh;
+      border-radius: var(--radius-lg);
+      box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+    }
+    .lightbox-close {
+      position: absolute;
+      top: -50px;
+      right: 0;
+      width: 44px; height: 44px;
+      border-radius: 50%;
+      border: none;
+      background: var(--orange);
+      color: var(--white);
+      font-size: 1.8rem;
+      cursor: pointer;
+      transition: var(--transition);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .lightbox-close:hover {
+      background: var(--orange-dk);
+      transform: rotate(90deg);
+    }
+    .lightbox-nav {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 50px; height: 50px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(255,165,0,0.8);
+      color: var(--white);
+      font-size: 1.5rem;
+      cursor: pointer;
+      transition: var(--transition);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .lightbox-nav:hover {
+      background: var(--orange);
+      transform: translateY(-50%) scale(1.15);
+    }
+    .lightbox-prev { left: -70px; }
+    .lightbox-next { right: -70px; }
+    .lightbox-caption {
+      text-align: center;
+      color: var(--white);
+      margin-top: 16px;
+      font-size: 1rem;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 80px 20px;
+      background: var(--white);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow);
+      animation: fadeUp 0.8s ease forwards;
+      grid-column: 1 / -1;
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .empty-icon {
+      font-size: 4rem;
+      margin-bottom: 16px;
+      display: block;
+    }
+    .empty-title {
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      color: var(--orange-dk);
+      margin-bottom: 8px;
+    }
+    .empty-text {
+      color: var(--gray-600);
+      font-size: 1rem;
+      margin-bottom: 24px;
+    }
+    .empty-btn {
+      display: inline-block;
+      padding: 12px 28px;
+      background: linear-gradient(135deg, var(--orange), var(--orange-dk));
+      color: var(--white);
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: var(--transition);
+    }
+    .empty-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(255,165,0,0.5);
+    }
+
+    .footer {
+      background: var(--orange-dk);
+      color: var(--white);
+      padding: 56px 20px 24px;
+      margin-top: 64px;
+      border-top: 4px solid var(--orange-lt);
+    }
+    .footer-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 2fr 3fr;
+      gap: 56px;
+    }
+    .footer-brand p {
+      color: rgba(255,255,255,0.85);
+      margin-top: 16px;
+    }
+    .footer-logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .footer-logo .small {
+      width: 40px; height: 40px;
+      font-size: 0.85rem;
+    }
+    .footer-logo-main { font-weight: 600; font-size: 1rem; }
+    .footer-logo-sub { font-size: 0.75rem; color: rgba(255,255,255,0.8); }
+    .footer-links {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 32px;
+    }
+    .footer-col h5 {
+      color: var(--cream-light);
+      margin-bottom: 16px;
+      font-size: 1rem;
+      font-weight: 700;
+    }
+    .footer-col ul {
+      list-style: none;
+    }
+    .footer-col ul li {
+      margin-bottom: 10px;
+    }
+    .footer-col ul li a {
+      color: rgba(255,255,255,0.9);
+      text-decoration: none;
+      font-size: 0.95rem;
+      transition: var(--transition);
+    }
+    .footer-col ul li a:hover {
+      color: var(--cream-light);
+      padding-left: 4px;
+    }
+    .footer-bottom {
+      max-width: 1200px;
+      margin: 40px auto 0;
+      padding-top: 24px;
+      border-top: 1px solid rgba(255,255,255,0.2);
+      text-align: center;
+      color: rgba(255,255,255,0.65);
+      font-size: 0.9rem;
+    }
+
+    #toast {
+      position: fixed;
+      bottom: 32px;
+      left: 50%;
+      transform: translateX(-50%) translateY(100px);
+      background: var(--orange);
+      color: #fff;
+      padding: 14px 32px;
+      border-radius: 50px;
+      font-size: 0.95rem;
+      box-shadow: var(--shadow-lg);
+      transition: transform 0.4s ease, opacity 0.4s ease;
+      opacity: 0;
+      z-index: 999;
+      border-left: 4px solid var(--cream-light);
+    }
+    #toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+
+    @media(max-width:768px) {
+      .nav-links { display: none; }
+      .footer-inner { grid-template-columns: 1fr; }
+      .footer-links { grid-template-columns: 1fr; }
+      .photo-grid { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); }
+      .page-hero h1 { font-size: 1.8rem; }
+      .back-btn { position: relative; left: 0; top: 0; transform: none; margin-bottom: 16px; }
+      .page-hero { position: relative; }
+      .lightbox-nav { width: 40px; height: 40px; font-size: 1.2rem; }
+      .lightbox-prev { left: 10px; }
+      .lightbox-next { right: 10px; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="particles" id="particles"></div>
+
+<nav class="navbar">
+  <div class="nav-inner">
+    <a href="../index.html" class="nav-logo">
+      <div class="logo-badge">SVIT</div>
+      <div class="logo-text">
+        <span class="logo-main">Alumni Portal</span>
+        <span class="logo-sub">Sai Vidya Institute of Technology</span>
+      </div>
+    </a>
+    <ul class="nav-links">
+      <li><a href="../index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="events.html">Events</a></li>
+      <li><a href="directory.html">Directory</a></li>
+      <li><a href="gallery.html" class="active">Gallery</a></li>
+    </ul>
+    <div class="nav-actions">
+      <a href="login.html" class="btn-outline">Login</a>
+      <a href="register.html" class="btn-primary">Register</a>
+    </div>
+  </div>
+</nav>
+
+<div class="page-hero">
+  <a href="gallery.html" class="back-btn">← Back to Gallery</a>
+  <h1 id="pageTitle">Loading...</h1>
+  <p id="pageDesc">Photos from SVIT alumni events</p>
+  <div class="photo-count-badge" id="photoCountBadge"></div>
+</div>
+
+<div class="inner-page">
+  <div class="photo-grid" id="photoGrid"></div>
+</div>
+
+<div class="lightbox" id="lightbox">
+  <button class="lightbox-close" onclick="closeLightbox()">×</button>
+  <button class="lightbox-nav lightbox-prev" onclick="prevPhoto()">‹</button>
+  <button class="lightbox-nav lightbox-next" onclick="nextPhoto()">›</button>
+  <div class="lightbox-content">
+    <img id="lightboxImg" src="" alt="" />
+    <div class="lightbox-caption" id="lightboxCaption"></div>
+  </div>
+</div>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <div class="footer-logo">
+        <div class="logo-badge small" style="background:var(--white);color:var(--orange);">SVIT</div>
+        <div>
+          <span class="footer-logo-main">Alumni Portal</span>
+          <span class="footer-logo-sub">Sai Vidya Institute of Technology</span>
+        </div>
+      </div>
+      <p>Empowering Engineers of Tomorrow.</p>
+    </div>
+    <div class="footer-links">
+      <div class="footer-col">
+        <h5>Portal</h5>
+        <ul>
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="events.html">Events</a></li>
+          <li><a href="directory.html">Directory</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Account</h5>
+        <ul>
+          <li><a href="login.html">Login</a></li>
+          <li><a href="register.html">Register</a></li>
+          <li><a href="dashboard.html">Dashboard</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>SVIT</h5>
+        <ul>
+          <li><a href="https://saividya.ac.in" target="_blank">Main Website</a></li>
+          <li><a href="https://saividya.ac.in/placement" target="_blank">Placements</a></li>
+          <li><a href="https://saividya.ac.in/contact-us" target="_blank">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 Sai Vidya Institute of Technology – Alumni Portal. All Rights Reserved.</p>
+  </div>
+</footer>
+
+<div id="toast"></div>
+
+<script>
+for (let i = 0; i < 50; i++) {
+  const particle = document.createElement('div');
+  particle.className = 'particle';
+  particle.style.left = Math.random() * 100 + '%';
+  particle.style.top = Math.random() * 100 + '%';
+  particle.style.animationDelay = Math.random() * 15 + 's';
+  particle.style.animationDuration = (10 + Math.random() * 20) + 's';
+  document.getElementById('particles').appendChild(particle);
+}
+
+const categoryInfo = {
+  'Hackverse': { dept: 'EVENTS', desc: 'Hackathon & Coding Events' },
+  'Sports Day': { dept: 'EVENTS', desc: 'Sports & Athletic Events' },
+  'Campus Life': { dept: 'CAMPUS', desc: 'Daily Campus Moments' },
+  'Research Expo': { dept: 'EVENTS', desc: 'Research & Innovation' },
+  'Sangama Fest': { dept: 'EVENTS', desc: 'Cultural Fest' },
+  'Industry Visits': { dept: 'EVENTS', desc: 'Industry Tours' },
+  'Placements': { dept: 'EVENTS', desc: 'Placement Drives' }
+};
+
+function getUrlParam(param) {
+  const urlParams = new URLSearchParams(window.location.search);
+  return urlParams.get(param);
+}
+
+function getPhotosByDept(dept) {
+  const photos = localStorage.getItem(`svit_photos_${dept}`);
+  return photos ? JSON.parse(photos) : [];
+}
+
+const categoryName = decodeURIComponent(getUrlParam('category') || 'Gallery');
+const config = categoryInfo[categoryName] || { dept: 'EVENTS', desc: 'SVIT Alumni Photos' };
+const photos = getPhotosByDept(config.dept);
+let currentIndex = 0;
+
+function initPage() {
+  document.getElementById('pageTitle').textContent = categoryName;
+  document.getElementById('pageDesc').textContent = config.desc;
+  document.title = `${categoryName} Photos – SVIT Alumni Portal`;
+
+  const badge = document.getElementById('photoCountBadge');
+  const grid = document.getElementById('photoGrid');
+
+  if (photos.length === 0) {
+    badge.textContent = '0 Photos';
+    grid.innerHTML = `
+      <div class="empty-state">
+        <span class="empty-icon">📷</span>
+        <div class="empty-title">No Photos Yet</div>
+        <div class="empty-text">Be the first to upload photos for ${categoryName}!</div>
+        <a href="dashboard.html" class="empty-btn">📸 Upload Photos</a>
+      </div>
+    `;
+  } else {
+    badge.textContent = `${photos.length} Photo${photos.length > 1 ? 's' : ''}`;
+    grid.innerHTML = photos.map((photo, idx) => `
+      <div class="photo-card" onclick="openLightbox(${idx})">
+        <img src="${photo.data}" alt="${photo.caption || photo.name || 'Photo'}" />
+        <div class="photo-overlay">
+          <div class="photo-caption">${photo.caption || photo.name || 'Photo'}</div>
+          <div class="photo-meta">
+            <span>👤 ${photo.uploadedBy || 'Alumni'}</span>
+            <span>📅 ${new Date(photo.uploadedAt).toLocaleDateString()}</span>
+          </div>
+        </div>
+        <div class="photo-actions">
+          <button class="photo-btn" onclick="event.stopPropagation(); openLightbox(${idx})">👁️</button>
+          <button class="photo-btn" onclick="event.stopPropagation(); downloadPhoto('${photo.data}', '${photo.name || 'photo'}')">⬇️</button>
+        </div>
+      </div>
+    `).join('');
+  }
+}
+
+function openLightbox(index) {
+  currentIndex = index;
+  updateLightbox();
+  document.getElementById('lightbox').classList.add('show');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeLightbox() {
+  document.getElementById('lightbox').classList.remove('show');
+  document.body.style.overflow = '';
+}
+
+function updateLightbox() {
+  const photo = photos[currentIndex];
+  document.getElementById('lightboxImg').src = photo.data;
+  document.getElementById('lightboxImg').alt = photo.caption || photo.name || 'Photo';
+  document.getElementById('lightboxCaption').textContent = `${photo.caption || photo.name || 'Photo'} · ${photo.uploadedBy || 'Alumni'}`;
+}
+
+function nextPhoto() {
+  currentIndex = (currentIndex + 1) % photos.length;
+  updateLightbox();
+}
+
+function prevPhoto() {
+  currentIndex = (currentIndex - 1 + photos.length) % photos.length;
+  updateLightbox();
+}
+
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'Escape') closeLightbox();
+  if (e.key === 'ArrowRight') nextPhoto();
+  if (e.key === 'ArrowLeft') prevPhoto();
+});
+
+document.getElementById('lightbox').addEventListener('click', function(e) {
+  if (e.target === this) closeLightbox();
+});
+
+function downloadPhoto(dataUrl, filename) {
+  const a = document.createElement('a');
+  a.href = dataUrl;
+  a.download = filename;
+  a.click();
+  showToast('📥 Photo downloaded!');
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(t._timer);
+  t._timer = setTimeout(() => t.classList.remove('show'), 2800);
+}
+
+initPage();
+</script>
+
+</body>
+</html>

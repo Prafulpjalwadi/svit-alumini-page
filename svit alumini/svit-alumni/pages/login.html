@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login – SVIT Alumni Portal</title>
+  <link rel="stylesheet" href="../css/main.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    /* Inject purple variables once so they match about.html */
+    :root {
+      --purple:      #6330b0;
+      --purple-dk:   #3a1e66;
+      --purple-lt:   #9b6ed4;
+      --purple-pale: #f5f0ff;
+      --gold:        #e8c55a;
+      --gold-dk:     #c9a227;
+      --navy:        #4c4d4c;
+      --white:       #ffffff;
+      --off-white:   #f9f8fc;
+      --gray-200:    #e5e7eb;
+      --gray-600:    #4b5563;
+      --radius-xl:   16px;
+      --radius-lg:   12px;
+      --radius-sm:   6px;
+      --shadow:      0 4px 20px rgba(99,48,176,0.12);
+      --shadow-lg:   0 12px 40px rgba(99,48,176,0.18);
+      --transition:  all 0.25s ease;
+      --font-display: 'Playfair Display', Georgia, serif;
+      --font-body:    'DM Sans', sans-serif;
+    }
+
+    body { font-family: var(--font-body); background: var(--white); color: var(--navy); overflow-x: hidden; }
+    a { text-decoration: none; color: inherit; }
+    em { font-style: italic; }
+
+    /* ── Topbar (same as about) ── */
+    .topbar {
+      background:#121518 ;
+      color: rgba(255,255,255,0.75);
+      font-size: 0.78rem;
+      padding: 7px 20px;
+    }
+    .topbar-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    /* ── Navbar (same as about) ── */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: grey;
+      border-bottom: 1px solid var(--gray-200);
+      box-shadow: 0 2px 12px rgba(99,48,176,0.07);
+    }
+    .nav-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 24px;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      gap: 32px;
+    }
+    .nav-logo { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+    .logo-badge {
+      width: 38px; height: 38px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--purple-dk), var(--purple));
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--font-display);
+      font-weight: 700; font-size: 0.85rem;
+      color: var(--gold);
+      letter-spacing: 0.5px;
+      flex-shrink: 0;
+    }
+    .logo-badge.small { width: 32px; height: 32px; font-size: 0.72rem; }
+    .logo-text { display: flex; flex-direction: column; line-height: 1.2; }
+    .logo-main { font-weight: 600; font-size: 0.95rem; color: var(--purple-dk); }
+    .logo-sub  { font-size: 0.7rem; color: var(--gray-600); }
+
+    .nav-links { list-style: none; display: flex; gap: 4px; flex: 1; }
+    .nav-links a {
+      display: block;
+      padding: 6px 14px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: var(--gray-600);
+      border-radius: var(--radius-sm);
+      transition: var(--transition);
+    }
+    .nav-links a:hover, .nav-links a.active { color: var(--purple); background: var(--purple-pale); }
+    .nav-links a.active { font-weight: 600; }
+
+    .nav-actions { display: flex; gap: 10px; align-items: center; margin-left: auto; }
+    .btn-outline {
+      padding: 8px 20px;
+      border: 1.5px solid var(--purple);
+      color: var(--purple);
+      border-radius: var(--radius-sm);
+      font-size: 0.88rem; font-weight: 500;
+      transition: var(--transition);
+    }
+    .btn-outline:hover { background: var(grey); }
+    .btn-primary {
+      padding: 8px 20px;
+      background: linear-gradient(135deg, grey);
+      color: var(--white);
+      border-radius: var(--radius-sm);
+      font-size: 0.88rem; font-weight: 500;
+      transition: var(--transition);
+      border: none; display: inline-block;
+    }
+    .btn-primary:hover { opacity: 0.9; transform: translateY(-1px); }
+
+    /* ── Page hero — same dynamic gradient as about ── */
+    .auth-page {
+      min-height: 100vh;
+      background: linear-gradient(rgb(50, 65, 71));
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 20px;
+    }
+
+    .auth-page::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: repeating-linear-gradient(
+        -55deg,
+        transparent,
+        transparent 60px,
+        rgba(232,197,90,0.03) 60px,
+        rgba(232,197,90,0.03) 61px
+      );
+      animation: slideStripes 18s linear infinite;
+      pointer-events: none;
+    }
+    @keyframes slideStripes {
+      from { transform: translateX(0); }
+      to   { transform: translateX(120px); }
+    }
+
+    .auth-page::after {
+      content: '';
+      position: absolute;
+      width: 500px; height: 500px;
+      border-radius: 50%;
+      border: 1px solid rgba(232,197,90,0.08);
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%) scale(0.6);
+      animation: pulseRing 4s ease-in-out infinite;
+      pointer-events: none;
+    }
+    @keyframes pulseRing {
+      0%, 100% { transform: translate(-50%, -50%) scale(0.6); opacity: 0.5; }
+      50%       { transform: translate(-50%, -50%) scale(1);   opacity: 1;   }
+    }
+
+    /* ── Card animations (same as about) ── */
+    .auth-page {
+      opacity: 0;
+      animation: fadeIn 0.7s ease forwards;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to   { opacity: 1; }
+    }
+
+    /* Inner elements fade‑in slightly staggered */
+    .auth-card {
+      opacity: 0;
+      transform: translateY(16px);
+      animation: slideInUp 0.7s 0.1s ease forwards;
+    }
+    @keyframes slideInUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Button hover + input focus glow */
+    .btn-form {
+      transition: var(--transition);
+    }
+    .btn-form:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(10,22,40,0.3);
+    }
+
+    .form-group input:focus {
+      border-color: var(--purple-lt);
+      box-shadow: 0 0 0 3px rgba(155, 110, 212, 0.2),
+                  0 0 12px rgba(155, 110, 212, 0.3);
+      transform: translateY(-1px);
+    }
+
+    .form-group label {
+      transition: transform 0.2s ease, color 0.2s ease;
+    }
+    #emailGroup:focus-within label,
+    #email:focus,
+    #passwordGroup:focus-within label,
+    #password:focus {
+      transform: translateY(-4px);
+      color: var(--purple-lt);
+    }
+
+    /* Demo box design */
+    .auth-card .demo-box {
+      background: var(--purple-pale);
+      border: 1px solid rgba(69, 116, 134, 0.25);
+      border-radius: var(--radius-sm);
+      padding: 14px;
+      font-size: 0.82rem;
+      color: var(--navy);
+      margin-top: 16px;
+      line-height: 1.6;
+    }
+    .auth-card .demo-box code {
+      background: rgba(255,255,255,0.85);
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-family: monospace;
+    }
+  </style>
+</head>
+<body>
+
+<!-- TOPBAR -->
+<div class="topbar">
+  <div class="topbar-inner">
+    <span>📍 Rajanukunte, Via Yalahanka, Bengaluru – 560 064</span>
+    <span>📞 +91‑80‑28468191 / 96 / 98</span>
+  </div>
+</div>
+
+<!-- NAVBAR -->
+<nav class="navbar" id="navbar">
+  <div class="nav-inner">
+    <a href="../index.html" class="nav-logo">
+      <div class="logo-badge">SVIT</div>
+      <div class="logo-text">
+        <span class="logo-main">Alumni Portal</span>
+        <span class="logo-sub">Sai Vidya Institute of Technology</span>
+      </div>
+    </a>
+    <ul class="nav-links">
+      <li><a href="../index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="events.html">Events</a></li>
+      <li><a href="directory.html">Directory</a></li>
+      <li><a href="gallery.html">Gallery</a></li>
+    </ul>
+    <div class="nav-actions">
+      <a href="login.html" class="btn-outline" style="border-color:var(--white);color:var(--white);background:transparent;">Login</a>
+      <a href="register.html" class="btn-primary">Register</a>
+    </div>
+  </div>
+</nav>
+
+<div class="auth-page">
+  <div class="auth-card">
+
+    <div class="auth-logo" style="display:flex;justify-content:center;align-items:center;gap:10px;text-align:center;">
+      <div class="logo-badge">SVIT</div>
+      <div class="logo-text">
+        <span class="logo-main">Alumni Portal</span>
+        <span class="logo-sub">Sai Vidya Institute of Technology</span>
+      </div>
+    </div>
+
+    <h2 style="margin:12px 0 6px;font-family:var(--font-display);font-size:1.75rem;color:var(--white);">Welcome Back</h2>
+    <p class="auth-sub" style="margin:0 0 20px;color:rgba(255,255,255,0.75);font-size:0.9rem;">Sign in to your alumni account to continue</p>
+
+    <div class="alert alert-error" id="alertMsg" style="color:#f87171;font-size:0.85rem;padding:8px 16px;border-radius:var(--radius-sm);background:rgba(248,113,113,0.1);display:none;"></div>
+
+    <div class="form-group" id="emailGroup">
+      <label for="email" style="color:rgba(255,255,255,0.8);">Email Address</label>
+      <input type="email" id="email" placeholder="yourname@email.com" autocomplete="email" style="padding:11px 16px;border-radius:var(--radius-sm);border:1px solid var(--purple-lt);background:rgba(255,255,255,0.1);color:var(--white);width:100%;"/>
+    </div>
+
+    <div class="form-group" id="passwordGroup">
+      <label for="password" style="color:rgba(255,255,255,0.8);">Password</label>
+      <div class="input-wrapper">
+        <input type="password" id="password" placeholder="Enter your password" autocomplete="current-password" style="padding:11px 16px;border-radius:var(--radius-sm);border:1px solid var(--purple-lt);background:rgba(255,255,255,0.1);color:var(--white);width:100%;margin-right:14px;"/>
+        <button class="toggle-pw" onclick="togglePw('password', this)" type="button" style="position:absolute;right:14px;top:50%;transform:translateY(-50%);background:none;border:none;color:var(--purple-lt);cursor:pointer;">👁</button>
+      </div>
+    </div>
+
+    <div style="text-align:right;margin:-8px 0 16px">
+      <a href="#" style="font-size:.82rem;color:rgba(255,255,255,0.6);">Forgot password?</a>
+    </div>
+
+    <button class="btn-form" id="loginBtn" onclick="doLogin()" style="width:100%;padding:12px;background:linear-gradient(135deg,var(--purple),var(--purple-dk));border-radius:var(--radius-sm);color:var(--white);font-size:0.95rem;font-weight:600;margin-bottom:16px;transform:translateY(0);transition:var(--transition);">Sign In</button>
+
+    <div class="demo-box">
+      <strong style="color:var(--navy);">Demo credentials:</strong><br/>
+      Email: <code>arjun@demo.com</code><br/>
+      Password: <code>demo1234</code>
+    </div>
+
+    <p class="auth-alt" style="color:rgba(255,255,255,0.75);font-size:0.88rem;margin-top:16px;">
+      Don't have an account? <a href="register.html" style="color:var(--gold);">Register here</a>
+    </p>
+
+  </div>
+</div>
+
+<script src="../js/main.js"></script>
+<script>
+  if (DB.getSession()) {
+    window.location.href = 'dashboard.html';
+  }
+
+  function doLogin() {
+    const email = document.getElementById('email').value.trim();
+    const password = document.getElementById('password').value;
+    const alert = document.getElementById('alertMsg');
+    const btn = document.getElementById('loginBtn');
+
+    alert.classList.remove('show'); alert.style.display = 'none';
+
+    if (!email || !password) {
+      alert.textContent = 'Please fill in all fields.';
+      alert.classList.add('show');
+      alert.style.display = 'block';
+      return;
+    }
+
+    btn.disabled = true;
+    btn.textContent = 'Signing in…';
+
+    setTimeout(() => {
+      const result = DB.loginUser(email, password);
+      if (result.ok) {
+        showToast('Welcome back, ' + result.user.name.split(' ')[0] + '! 👋');
+        setTimeout(() => window.location.href = 'dashboard.html', 600);
+      } else {
+        alert.textContent = result.msg;
+        alert.classList.add('show');
+        alert.style.display = 'block';
+        btn.disabled = false;
+        btn.textContent = 'Sign In';
+      }
+    }, 600);
+  }
+
+  function togglePw(id, btn) {
+    const input = document.getElementById(id);
+    if (input.type === 'password') {
+      input.type = 'text';
+      btn.textContent = '🙈';
+    } else {
+      input.type = 'password';
+      btn.textContent = '👁';
+    }
+  }
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') doLogin();
+  });
+</script>
+</body>
+</html>

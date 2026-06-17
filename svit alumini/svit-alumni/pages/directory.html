@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Alumni Directory – SVIT Alumni Portal</title>
+  <link rel="stylesheet" href="../css/main.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    .dir-filters {
+      display: flex;
+      gap: 12px;
+      align-items: flex-end;
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+      max-width: 1280px;
+      margin-bottom: 32px;
+    }
+    .dir-filters input,
+    .dir-filters select {
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--gray-200);
+      font-size: 0.9rem;
+      background: whitesmoke;
+      color: rgb(53, 52, 52);
+    }
+    .dir-filters input::placeholder {
+      color: rgb(53, 52, 52);
+    }
+    .dir-filters select {
+      flex: 1;
+      min-width: 180px;
+    }
+
+    #dirCount {
+  max-width: 1280px;
+  margin: 0 auto 24px;
+  padding: 10px 18px;
+  font-size: 1rem;
+  font-weight: 700;
+  color: rgb(27, 28, 29);
+  text-align: center;
+  letter-spacing: 0.5px;
+}
+
+    .directory-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 20px;
+      max-width: 1280px;
+      margin: 0 auto;
+    }
+
+    .alumni-card {
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--gray-200);
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+      transition: var(--transition);
+    }
+    .alumni-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow);
+    }
+
+    .alumni-card-avatar {
+      width: 48px;
+      height: 48px;
+      background: linear-gradient(135deg,grey);
+      color: var(--white);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.95rem;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+
+    .alumni-card h4 {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--navy);
+      margin: 0 0 6px;
+      line-height: 1.3;
+    }
+
+    .dept {
+  font-size: 0.85rem;
+  color: #555;
+  margin-bottom: 6px;
+  font-weight: 800;
+  letter-spacing: 0.3px;
+}
+    .company {
+      font-size: 0.9rem;
+      color: var(--navy);
+      margin-bottom: 6px;
+      line-height: 1.3;
+    }
+
+    .alumni-card p,
+    .alumni-card div[style*="color:var(--gray-400)"] {
+      font-size: 0.85rem;
+      color: var(--gray-400);
+      margin: 0 0 10px;
+    }
+
+    .connect-btn {
+      display: inline-block;
+      padding: 7px 16px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--navy);
+      background: none;
+      color: var(--navy);
+      transition: var(--transition);
+      text-decoration: none;
+    }
+    .connect-btn:hover {
+      background: var(--navy);
+      color: var(--white);
+      border-color: transparent;
+    }
+    .page-hero {
+  background: linear-gradient(135deg,#ea580c);
+  color: white;
+  text-align: center;
+  padding: 80px 20px;
+  border-radius: 0 0 20px 20px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+}
+
+.page-hero h1 {
+  margin: 0;
+  font-size: 3rem;
+  font-weight: 800;
+}
+
+.page-hero p {
+  margin-top: 12px;
+  font-size: 1.1rem;
+  opacity: 0.9;
+}
+  </style>
+</head>
+<body>
+
+<nav class="navbar" id="navbar">
+  <div class="nav-inner">
+    <a href="../index.html" class="nav-logo">
+      <div class="logo-badge">SVIT</div>
+      <div class="logo-text">
+        <span class="logo-main">Alumni Portal</span>
+        <span class="logo-sub">Sai Vidya Institute of Technology</span>
+      </div>
+    </a>
+    <ul class="nav-links">
+      <li><a href="../index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="events.html">Events</a></li>
+      <li><a href="directory.html" class="active">Directory</a></li>
+      <li><a href="gallery.html">Gallery</a></li>
+    </ul>
+    <div class="nav-actions" id="navActions">
+      <a href="login.html" class="btn-outline">Login</a>
+      <a href="register.html" class="btn-primary">Register</a>
+    </div>
+  </div>
+</nav>
+
+<div class="page-hero">
+  <h1>Alumni Directory</h1>
+  <p>Connect with SVIT graduates across the globe — search, discover, and network.</p>
+</div>
+
+<div class="inner-page">
+
+  <!-- Search + Filters -->
+  <div class="dir-filters">
+    <input type="text" id="searchInput" placeholder="🔍  Search by name, company, city…" oninput="renderDirectory()" />
+    <select id="batchFilter" onchange="renderDirectory()">
+      <option value="">All Batches</option>
+      <script>for(let y=2026;y>=1998;y--) document.write(`<option value="${y}">${y}</option>`);</script>
+    </select>
+    <select id="deptFilter" onchange="renderDirectory()">
+      <option value="">All Departments</option>
+      <option>Computer Science &amp; Engineering</option>
+      <option>CSE (Artificial Intelligence &amp; Machine Learning)</option>
+      <option>Information Science &amp; Engineering</option>
+      <option>Electronics &amp; Communication Engineering</option>
+      <option>CSE (Data Science)</option>
+      <option>Civil Engineering</option>
+      <option>Mechanical Engineering</option>
+      <option>Master of Business Administration</option>
+    </select>
+  </div>
+
+  <!-- Count + Grid -->
+  <div id="dirCount"></div>
+
+  <div class="directory-grid" id="directoryGrid"></div>
+
+  <div id="emptyState" style="display:none;text-align:center;padding:64px;color:var(--gray-400);">
+    <div style="font-size:3rem;margin-bottom:16px;">🔍</div>
+    <h3 style="font-size:1.2rem;color:var(--gray-600);margin-bottom:8px;">No alumni found</h3>
+    <p>Try a different search or filter</p>
+  </div>
+
+</div>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <div class="footer-logo">
+        <div class="logo-badge small">SVIT</div>
+        <div>
+          <span class="footer-logo-main">Alumni Portal</span>
+          <span class="footer-logo-sub">Sai Vidya Institute of Technology</span>
+        </div>
+      </div>
+      <p>Empowering Engineers of Tomorrow.</p>
+    </div>
+    <div class="footer-links">
+      <div class="footer-col">
+        <h5>Portal</h5>
+        <ul>
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="events.html">Events</a></li>
+          <li><a href="directory.html">Directory</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Account</h5>
+        <ul>
+          <li><a href="login.html">Login</a></li>
+          <li><a href="register.html">Register</a></li>
+          <li><a href="dashboard.html">Dashboard</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>SVIT</h5>
+        <ul>
+          <li><a href="https://saividya.ac.in" target="_blank">Main Website</a></li>
+          <li><a href="https://saividya.ac.in/placement" target="_blank">Placements</a></li>
+          <li><a href="https://saividya.ac.in/contact-us" target="_blank">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 Sai Vidya Institute of Technology – Alumni Portal. All Rights Reserved.</p>
+  </div>
+</footer>
+
+<script src="../js/main.js"></script>
+<script>
+  function getInitials(name) {
+    return name.split(' ').map(n => n[0]).join('').toUpperCase().slice(0, 2);
+  }
+
+  function renderDirectory() {
+    const search = document.getElementById('searchInput').value.toLowerCase();
+    const batch = document.getElementById('batchFilter').value;
+    const dept = document.getElementById('deptFilter').value;
+
+    let users = DB.getUsers();
+    if (search) users = users.filter(u => (u.name + u.company + u.city + u.role).toLowerCase().includes(search));
+    if (batch) users = users.filter(u => u.batch === batch);
+    if (dept) users = users.filter(u => u.dept === dept);
+
+    const grid = document.getElementById('directoryGrid');
+    const empty = document.getElementById('emptyState');
+    const count = document.getElementById('dirCount');
+
+    count.textContent = `Showing ${users.length} alumni`;
+
+    if (users.length === 0) {
+      grid.innerHTML = '';
+      empty.style.display = 'block';
+      return;
+    }
+    empty.style.display = 'none';
+
+    const session = DB.getSession();
+
+    grid.innerHTML = users
+      .map((u) => `
+        <div class="alumni-card">
+          <div class="alumni-card-avatar">${getInitials(u.name)}</div>
+          <h4>${u.name}</h4>
+
+          <div class="dept">${u.dept || 'SVIT'} · Batch ${u.batch}</div>
+
+          ${u.company
+            ? `<div class="company">${u.role ? u.role + ' at ' : ''}${u.company}</div>`
+            : ''
+          }
+
+          ${u.city
+            ? `<div style="font-size:.85rem;color:var(--gray-400);margin:0 0 10px;">📍 ${u.city}</div>`
+            : ''
+          }
+
+          ${
+            session && session.id !== u.id
+              ? `<a href="${u.linkedin || '#'}" class="connect-btn" ${
+                  u.linkedin ? 'target="_blank"' : ''
+                } ${
+                  !u.linkedin
+                    ? "onclick=\"showToast('LinkedIn not added yet');return false;\""
+                    : ''
+                }>Connect on LinkedIn</a>`
+              : session && session.id === u.id
+                ? '<div style="font-size:.8rem;color:var(--gold);font-weight:600;">👤 You</div>'
+                : `<a href="login.html" class="connect-btn">Login to Connect</a>`
+          }
+        </div>
+      `)
+      .join('');
+  }
+
+  renderDirectory();
+</script>
+
+</body>
+</html>
