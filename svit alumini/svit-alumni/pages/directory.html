@@ -7,6 +7,34 @@
   <link rel="stylesheet" href="../css/main.css" />
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
   <style>
+    .navbar{
+  background:#f97316;
+  position:sticky;
+  top:0;
+  z-index:1000;
+  box-shadow:0 8px 24px rgba(249,115,22,.2);
+}
+
+.logo-main,
+.logo-sub,
+.nav-links a,
+.btn-outline{
+  color:#fff !important;
+}
+
+.nav-links a.active{
+  color:#fff;
+  font-weight:700;
+}
+
+.btn-primary{
+  background:#404040;
+  color:#fff;
+}
+
+.btn-outline{
+  border:1px solid rgba(255,255,255,.6);
+}
     .dir-filters {
       display: flex;
       gap: 12px;
@@ -17,14 +45,21 @@
       margin-bottom: 32px;
     }
     .dir-filters input,
-    .dir-filters select {
-      padding: 10px 14px;
-      border-radius: var(--radius-sm);
-      border: 1px solid var(--gray-200);
-      font-size: 0.9rem;
-      background: whitesmoke;
-      color: rgb(53, 52, 52);
-    }
+.dir-filters select {
+  padding: 12px 16px;
+  border-radius: 10px;
+  border: 1px solid #fed7aa;
+  background: #fff7ed;
+  color: #404040;
+  transition: .3s ease;
+}
+
+.dir-filters input:focus,
+.dir-filters select:focus {
+  outline: none;
+  border-color: #f97316;
+  box-shadow: 0 0 0 3px rgba(249,115,22,.15);
+}
     .dir-filters input::placeholder {
       color: rgb(53, 52, 52);
     }
@@ -33,15 +68,17 @@
       min-width: 180px;
     }
 
-    #dirCount {
+   #dirCount {
   max-width: 1280px;
   margin: 0 auto 24px;
-  padding: 10px 18px;
+  padding: 14px;
   font-size: 1rem;
   font-weight: 700;
-  color: rgb(27, 28, 29);
+  color: #ea580c;
   text-align: center;
-  letter-spacing: 0.5px;
+  background: #fff7ed;
+  border: 1px solid #fed7aa;
+  border-radius: 10px;
 }
 
     .directory-grid {
@@ -53,31 +90,37 @@
     }
 
     .alumni-card {
-      background: var(--white);
-      border-radius: var(--radius-lg);
-      border: 1px solid var(--gray-200);
-      padding: 20px;
-      box-shadow: var(--shadow-sm);
-      transition: var(--transition);
-    }
+  background: #ffffff;
+  border-radius: var(--radius-lg);
+  border: 1px solid #fed7aa;
+  padding: 20px;
+  box-shadow: 0 6px 18px rgba(249,115,22,.08);
+  transition: all .3s ease;
+}
+
+.alumni-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 14px 30px rgba(249,115,22,.15);
+  border-color: #f97316;
+}
     .alumni-card:hover {
       transform: translateY(-2px);
       box-shadow: var(--shadow);
     }
 
     .alumni-card-avatar {
-      width: 48px;
-      height: 48px;
-      background: linear-gradient(135deg,grey);
-      color: var(--white);
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 0.95rem;
-      font-weight: 600;
-      margin-bottom: 12px;
-    }
+  width: 48px;
+  height: 48px;
+  background: linear-gradient(135deg,#f97316,#ea580c);
+  color: #fff;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.95rem;
+  font-weight: 600;
+  margin-bottom: 12px;
+}
 
     .alumni-card h4 {
       font-size: 1.1rem;
@@ -109,29 +152,36 @@
     }
 
     .connect-btn {
-      display: inline-block;
-      padding: 7px 16px;
-      font-size: 0.85rem;
-      font-weight: 600;
-      border-radius: var(--radius-sm);
-      border: 1px solid var(--navy);
-      background: none;
-      color: var(--navy);
-      transition: var(--transition);
-      text-decoration: none;
-    }
-    .connect-btn:hover {
-      background: var(--navy);
-      color: var(--white);
-      border-color: transparent;
-    }
+  display: inline-block;
+  padding: 8px 18px;
+  border-radius: 8px;
+  background: linear-gradient(135deg,#f97316,#ea580c);
+  color: white;
+  border: none;
+  font-weight: 600;
+  transition: .3s ease;
+}
+
+.connect-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(249,115,22,.25);
+}
     .page-hero {
-  background: linear-gradient(135deg,#ea580c);
+  background: linear-gradient(135deg,#f97316,#ea580c);
   color: white;
   text-align: center;
-  padding: 80px 20px;
-  border-radius: 0 0 20px 20px;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+  padding: 90px 20px;
+  position: relative;
+  overflow: hidden;
+}
+
+.page-hero::before{
+  content:'';
+  position:absolute;
+  inset:0;
+  background:
+    radial-gradient(circle at 20% 20%,rgba(255,255,255,.12),transparent 35%),
+    radial-gradient(circle at 80% 80%,rgba(255,255,255,.08),transparent 35%);
 }
 
 .page-hero h1 {
