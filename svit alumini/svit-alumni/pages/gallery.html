@@ -8,34 +8,32 @@
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
   <style>
     /* ── SVIT Official Theme (from saividya.ac.in) ── */
-    :root {
-      --svit-blue: #003366;
-      --svit-blue-dk: #002244;
-      --svit-blue-lt: #004d99;
-      --svit-gold: #FFA500;
-      --svit-gold-dk: #cc8400;
-      --svit-gold-lt: #ffbb33;
-      --cream: #f9f6f0;
-      --cream-dk: #efe6d5;
-      --cream-light: #fffbf7;
-      --white: #ffffff;
-      --gray-200: #e5e7eb;
-      --gray-400: #9ca3af;
-      --gray-600: #4b5563;
-      --navy: #1e293b;
-      --radius-xl: 16px;
-      --radius-lg: 12px;
-      --radius-sm: 6px;
-      --transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-      --shadow: 0 8px 24px rgba(0,51,102,0.12);
-      --shadow-lg: 0 16px 48px rgba(0,51,102,0.18);
-      --font-display: 'Playfair Display', serif;
-      --font-body: 'DM Sans', sans-serif;
-    }
+    :root{
+  --primary:#f97316;
+  --primary-dark:#ea580c;
+  --primary-light:#fb923c;
+  --cream:#fff7ed;
+  --cream-dark:#ffedd5;
+  --cream-light:#fffbf5;
+  --white:#ffffff;
+  --gray-100:#f5f5f5;
+  --gray-200:#e5e7eb;
+  --gray-400:#9ca3af;
+  --gray-600:#525252;
+  --gray-800:#404040;
+  --radius-xl:16px;
+  --radius-lg:12px;
+  --radius-sm:6px;
+  --transition:all .4s cubic-bezier(.4,0,.2,1);
+  --shadow:0 8px 24px rgba(249,115,22,.12);
+  --shadow-lg:0 16px 48px rgba(249,115,22,.18);
+  --font-display:'Playfair Display', serif;
+  --font-body:'DM Sans', sans-serif;
+}
 
     body {
       background: linear-gradient(135deg, var(--cream-light), var(--cream-dk));
-      color: var(--navy);
+      color: var(--gray-800);
       font-family: var(--font-body);
       overflow-x: hidden;
     }
@@ -52,7 +50,7 @@
       position: absolute;
       width: 3px;
       height: 3px;
-      background: var(--svit-gold);
+      background: #f97316;
       border-radius: 50%;
       opacity: 0.3;
       animation: float 15s infinite ease-in-out;
@@ -64,7 +62,7 @@
 
     /* ── Page hero ── */
     .page-hero {
-      background: linear-gradient(135deg, var(--svit-blue-dk), var(--svit-blue));
+      background: linear-gradient(135deg,#f97316,#fb923c,#ea580c);
       color: #fff;
       padding: 80px 20px;
       text-align: center;
@@ -100,7 +98,7 @@
       0%, 100% { filter: brightness(1); }
       50% { filter: brightness(1.2); }
     }
-    .page-hero h1 em { color: var(--svit-gold); font-style: italic; }
+    .page-hero h1 em { color: #f97316; font-style: italic; }
     .page-hero p { margin: 0; opacity: 0.95; font-size: 1.2rem; animation: fadeUp 0.8s ease forwards 0.2s; opacity: 0; }
     @keyframes fadeUp {
       from { opacity: 0; transform: translateY(20px); }
@@ -124,7 +122,7 @@
       font-size: 0.85rem;
       text-transform: uppercase;
       letter-spacing: 1.5px;
-      background: linear-gradient(135deg, var(--svit-gold), var(--svit-gold-dk));
+      background: linear-gradient(135deg, #f97316, #ea580c);
       color: var(--white);
       font-weight: 700;
       margin-bottom: 16px;
@@ -148,10 +146,10 @@
     .section-header h2 {
       font-family: var(--font-display);
       font-size: 2.5rem;
-      color: var(--svit-blue);
+      color: #f97316;
       margin-top: 12px;
     }
-    .section-header h2 em { color: var(--svit-gold); font-style: italic; }
+    .section-header h2 em { color: #f97316; font-style: italic; }
 
     /* ── Category grid (links only) ── */
     .category-grid {
@@ -194,7 +192,7 @@
       left: 0;
       right: 0;
       height: 4px;
-      background: linear-gradient(90deg, var(--svit-gold), var(--svit-gold-dk));
+      background: linear-gradient(90deg, #f97316, #ea580c);
       transform: scaleX(0);
       transition: transform 0.4s ease;
     }
@@ -205,7 +203,7 @@
     .category-card:hover {
       transform: translateY(-12px) scale(1.02);
       box-shadow: var(--shadow-lg);
-      border-color: var(--svit-gold);
+      border-color: #f97316;
     }
     .category-icon {
       font-size: 3.5rem;
@@ -221,7 +219,7 @@
       font-family: var(--font-display);
       font-size: 1.4rem;
       font-weight: 700;
-      color: var(--svit-blue);
+      color: #f97316;
       margin-bottom: 10px;
     }
     .category-desc {
@@ -233,7 +231,7 @@
     .view-btn {
       display: inline-block;
       padding: 12px 28px;
-      background: linear-gradient(135deg, var(--svit-gold), var(--svit-gold-dk));
+      background: linear-gradient(135deg, #f97316, #ea580c);
       color: var(--white);
       border-radius: 8px;
       font-size: 0.95rem;
@@ -261,7 +259,7 @@
 
     /* ── Upload CTA ── */
     .upload-cta {
-      background: linear-gradient(135deg, var(--svit-blue), var(--svit-blue-dk));
+      background: linear-gradient(135deg, #f97316, #ea580c);
       border-radius: var(--radius-xl);
       padding: 56px;
       text-align: center;
@@ -303,7 +301,7 @@
       z-index: 1;
     }
     .upload-cta .btn-gold {
-      background: linear-gradient(135deg, var(--svit-gold), var(--svit-gold-dk));
+      background: linear-gradient(135deg, #f97316, #ea580c);
       color: var(--white);
       padding: 14px 36px;
       font-size: 1.05rem;
@@ -336,7 +334,7 @@
 
     /* ── Navbar ── */
     .navbar {
-      background: var(--svit-blue);
+      background: #f97316;
       padding: 16px 20px;
       position: sticky;
       top: 0;
@@ -365,7 +363,7 @@
     .logo-badge {
       width: 44px; height: 44px;
       border-radius: 12px;
-      background: linear-gradient(135deg, var(--svit-gold), var(--svit-gold-dk));
+      background: linear-gradient(135deg, #f97316, #ea580c);
       display: flex; align-items: center; justify-content: center;
       font-family: var(--font-display);
       font-weight: 700;
@@ -398,14 +396,14 @@
       left: 0;
       width: 0;
       height: 2px;
-      background: var(--svit-gold);
+      background: #f97316;
       transition: width 0.3s ease;
     }
     .nav-links a:hover::after, .nav-links a.active::after {
       width: 100%;
     }
     .nav-links a:hover, .nav-links a.active {
-      color: var(--svit-gold);
+      color: #f97316;
     }
     .nav-actions {
       display: flex; gap: 12px;
@@ -422,12 +420,12 @@
     }
     .btn-outline:hover {
       background: rgba(255,255,255,0.15);
-      border-color: var(--svit-gold);
-      color: var(--svit-gold);
+      border-color: #f97316;
+      color: #f97316;
     }
     .btn-primary {
       padding: 10px 22px;
-      background: linear-gradient(135deg, var(--svit-gold), var(--svit-gold-dk));
+      background: linear-gradient(135deg, #f97316, #ea580c);
       border-radius: 8px;
       color: var(--white);
       text-decoration: none;
@@ -442,11 +440,11 @@
 
     /* ── Footer ── */
     .footer {
-      background: var(--svit-blue-dk);
+      background: #ea580c;
       color: var(--white);
       padding: 56px 20px 24px;
       margin-top: 64px;
-      border-top: 4px solid var(--svit-gold);
+      border-top: 4px solid #f97316;
     }
     .footer-inner {
       max-width: 1200px;
@@ -476,7 +474,7 @@
       gap: 32px;
     }
     .footer-col h5 {
-      color: var(--svit-gold);
+      color: #f97316;
       margin-bottom: 16px;
       font-size: 1rem;
       font-weight: 700;
@@ -494,7 +492,7 @@
       transition: var(--transition);
     }
     .footer-col ul li a:hover {
-      color: var(--svit-gold);
+      color: #f97316;
       padding-left: 4px;
     }
     .footer-bottom {
@@ -513,7 +511,7 @@
       bottom: 32px;
       left: 50%;
       transform: translateX(-50%) translateY(100px);
-      background: var(--svit-blue);
+      background: #f97316;
       color: #fff;
       padding: 14px 32px;
       border-radius: 50px;
@@ -522,7 +520,7 @@
       transition: transform 0.4s ease, opacity 0.4s ease;
       opacity: 0;
       z-index: 999;
-      border-left: 4px solid var(--svit-gold);
+      border-left: 4px solid #f97316;
     }
     #toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
 
@@ -576,7 +574,7 @@
   <!-- ── SECTION HEADER ── -->
   <div class="section-tag">Memories</div>
   <div class="section-header">
-    <h2>Explore Every <em style="color:var(--svit-gold);">Category</em></h2>
+    <h2>Explore Every <em style="color:#f97316;">Category</em></h2>
   </div>
 
   <!-- ── CATEGORY GRID (LINKS ONLY) ── -->
@@ -600,7 +598,7 @@
   <div class="footer-inner">
     <div class="footer-brand">
       <div class="footer-logo">
-        <div class="logo-badge small" style="background:linear-gradient(135deg,var(--svit-gold),var(--svit-gold-dk));color:var(--white);">SVIT</div>
+        <div class="logo-badge small" style="background:linear-gradient(135deg,#f97316,#ea580c);color:var(--white);">SVIT</div>
         <div>
           <span class="footer-logo-main">Alumni Portal</span>
           <span class="footer-logo-sub">Sai Vidya Institute of Technology</span>
